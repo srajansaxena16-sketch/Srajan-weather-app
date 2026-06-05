@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherCast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <div class="header">
+      <h1>Weather<span>Cast</span></h1>
+      <p>Real-time weather worldwide</p>
+    </div>
+
+    <div class="search-bar">
+      <div class="input-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city..."
+          autocomplete="off"
+        />
+      </div>
+      <button id="searchBtn" onclick="handleSearch()">Search</button>
+    </div>
+
+    <div id="errorBox" class="error-box hidden">
+      <span>⚠️</span>
+      <p id="errorMsg"></p>
+    </div>
+
+    <div id="suggestionBox" class="suggestion-box hidden">
+      <div class="suggestion-title">Multiple matches found</div>
+      <ul id="suggestionList"></ul>
+    </div>
+
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="weather-emoji" id="weatherEmoji"></div>
+      <div class="city-name" id="cityName"></div>
+      <div class="temp-row">
+        <span class="temp-value" id="tempValue"></span>
+        <span class="temp-unit">°C</span>
+      </div>
+      <div class="condition" id="condition"></div>
+      <div class="description" id="description"></div>
+      <div class="feels-like" id="feelsLike"></div>
+
+      <div class="divider"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label"><span>💧</span> Humidity</div>
+          <div class="stat-value" id="humidity"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>💨</span> Wind</div>
+          <div class="stat-value" id="wind"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>🌡️</span> Pressure</div>
+          <div class="stat-value" id="pressure"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>👁️</span> Visibility</div>
+          <div class="stat-value" id="visibility"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>🌧️</span> Precip.</div>
+          <div class="stat-value" id="precip"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>☀️</span> UV Index</div>
+          <div class="stat-value" id="uv"></div>
+        </div>
+      </div>
+
+      <div class="coords" id="coords"></div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="globe">🌍</div>
+      <div class="empty-title">Search for a city</div>
+      <div class="empty-sub">Enter any city name above to get current weather conditions</div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-pill">
+      <span>🌤️</span>
+      <span>Created by <strong>Srajan Saxena</strong></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
